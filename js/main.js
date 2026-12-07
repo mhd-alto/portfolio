@@ -28,9 +28,10 @@ const PROJECTS = [
   },
   {
     id: 'qpon', title: 'Qpon',
-    roleShort: 'Full-stack developer', period: '2026 – now', status: 'current',
-    metric: 'Web platform', client: 'Qpon',
-    summary: 'Bilingual web platform.',
+    roleShort: 'Mobile Developer · DevOps', period: '2026 – now', status: 'current',
+    metric: 'Web & mobile', client: 'Qpon',
+    summary: 'Bilingual web and mobile platform.',
+    points: ['I handled mobile development and DevOps, and contributed to website development.'],
     stack: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL'],
     links: [{ label: 'qpon.sy', href: 'https://qpon.sy/' }],
     website: 'https://qpon.sy/'
