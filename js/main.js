@@ -105,12 +105,6 @@ const PROJECTS = [
 
 const JOBS = [
   {
-    date: '01/2026 — now', len: 'Current', role: 'Web Developer', org: 'HOPEX · Damascus', current: true,
-    link: { label: 'hopexcompany.com', href: 'https://hopexcompany.com/' },
-    points: ['Work with the HOPEX team on web and mobile applications.', "Built Roya Institute's management system.", 'NestJS APIs with Next.js, React and React Native front ends.'],
-    stack: ['NestJS', 'Next.js', 'React', 'React Native', 'PostgreSQL']
-  },
-  {
     date: '01/2024 — 12/2025', len: '2 yrs', role: 'Back-End Developer', org: 'DataMed · Damascus',
     link: { label: 'doctors.sy', href: 'https://doctors.sy' },
     points: ['Search API 45× faster via PostgreSQL indexing and query redesign.', 'Docker + Git CI/CD pipelines across environments.', 'Elasticsearch + GDAL location search.', 'Self-hosted Jira & Taiga for the Scrum team.'],
