@@ -422,7 +422,6 @@ function overviewHTML(p) {
       </dl>
       ${p.stack?.length ? `<div class="tags">${p.stack.map((s, i) => `<span class="tag" style="--i:${i}">${esc(s)}</span>`).join('')}</div>` : ''}
       <div class="ov__links">${links}</div>
-      ${featuredProjects.includes(p) ? `<a class="case-link" href="#p-${p.id}">Link to this case study</a>` : ''}
     </div>
   </div>${projectEvidence(p)}`;
 }

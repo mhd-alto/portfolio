@@ -26,7 +26,6 @@
     '45× faster.': 'فأصبحت أسرع بـ٤٥ ضعفًا.',
     'See the work': 'تصفّح المشاريع',
     'Read the search case study': 'اقرأ دراسة حالة تحسين البحث',
-    'Link to this case study': 'رابط دراسة الحالة',
     'Contact and profiles': 'التواصل والحسابات',
     'Email': 'البريد الإلكتروني',
     'Copy email address': 'نسخ البريد الإلكتروني',
