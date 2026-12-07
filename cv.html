@@ -10,7 +10,7 @@
     body { margin: 0; background: #e5e7eb; font: 10.4pt/1.45 "Inter", Arial, Helvetica, sans-serif; color: var(--ink); }
     .bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; justify-content: center; padding: 12px; background: #111827; }
     .bar a, .bar button { font: 600 14px/1 Arial, sans-serif; padding: 10px 18px; border-radius: 999px; border: 1px solid #4b5563; background: transparent; color: #fff; cursor: pointer; text-decoration: none; }
-    .bar button { background: #5eead4; color: #04201c; border-color: #5eead4; }
+    .bar .download { background: #5eead4; color: #04201c; border-color: #5eead4; }
     .page { width: 210mm; min-height: 297mm; margin: 24px auto; padding: 15mm 16mm; background: #fff; box-shadow: 0 10px 40px rgba(0, 0, 0, .18); }
     header { text-align: center; margin-bottom: 4mm; }
     h1 { margin: 0 0 4px; font-size: 24pt; letter-spacing: .02em; text-transform: uppercase; }
@@ -30,19 +30,23 @@
     .skills p { margin-bottom: 1.4mm; }
     .stack { font-weight: 400; color: var(--mute); font-size: 9.4pt; }
     .now { display: inline-block; margin-left: 6px; padding: 0 6px; font-size: 7.6pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; vertical-align: 1px; }
-    @page { size: A4; margin: 0; }
+    @page { size: A4; margin: 12mm 15mm; }
     @media print {
-      body { background: #fff; }
-      .bar { display: none; }
-      .page { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 13mm 15mm; }
+      body { background: #fff; font-size: 9.5pt; line-height: 1.2; }
+      header { margin-bottom: 2.5mm; }
+      h2 { margin: 3mm 0 1.6mm; }
+      ul { margin-bottom: 2mm; }
+      li, .skills p { margin-bottom: .5mm; }
+      .bar, .print-duplicate { display: none; }
+      .page { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
     }
-    @media (max-width: 800px) { .page { width: auto; margin: 0; padding: 20px; box-shadow: none; } .row { flex-direction: column; gap: 0; } }
+    @media screen and (max-width: 800px) { .page { width: auto; margin: 0; padding: 20px; box-shadow: none; } .row { flex-direction: column; gap: 0; } .contact a { overflow-wrap: anywhere; } }
   </style>
 </head>
 <body>
   <div class="bar">
     <a href="index.html">← Portfolio</a>
-    <button onclick="window.print()">Download PDF / Print</button>
+    <a class="download" href="assets/Mohammad_Altonji_Resume.pdf" download>Download PDF</a>
   </div>
 
   <main class="page">
@@ -112,7 +116,7 @@
     </div>
 
     <h2>Key Projects</h2>
-    <div class="job">
+    <div class="job print-duplicate">
       <div class="row"><b>Roya Institute Educational Management System</b><span class="stack">NestJS · Next.js · React · PostgreSQL</span></div>
       <ul><li>Centralized student registration, course scheduling and administrative operations for an educational institute.</li></ul>
     </div>
@@ -120,7 +124,7 @@
       <div class="row"><b><a href="https://qpon.sy/">Qpon</a></b><span class="stack">Next.js · NestJS · PostgreSQL</span></div>
       <ul><li>Bilingual coupon platform with role-based workspaces, idempotent claims, and QR redemption.</li></ul>
     </div>
-    <div class="job">
+    <div class="job print-duplicate">
       <div class="row"><b>doctors.sy — Healthcare Search API</b><span class="stack">PostgreSQL · Elasticsearch · GDAL · Docker</span></div>
       <ul><li>45× faster core search plus geospatial location search for a healthcare directory.</li></ul>
     </div>

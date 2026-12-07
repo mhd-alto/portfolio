@@ -27,7 +27,7 @@ const PROJECTS = [
     ] }
   },
   {
-    id: 'marketing', title: 'Qpon',
+    id: 'qpon', title: 'Qpon',
     roleShort: 'Full-stack developer', period: '2026 – now', status: 'current',
     metric: 'Coupons · QR redemption', client: 'Qpon',
     summary: 'A bilingual platform where customers claim coupons, merchants manage campaigns, and branch staff redeem offers.',
@@ -49,7 +49,7 @@ const PROJECTS = [
     roleShort: 'Back-end developer', period: '2024 – 2025', status: 'live',
     metric: '45× faster search', client: 'DataMed',
     summary: 'The search backbone of a healthcare directory — indexed for speed, geo-aware by design.',
-    points: ['Search API 45× faster via PostgreSQL indexing and query redesign.', 'Location search with Elasticsearch + GDAL.', 'Docker + Git CI/CD across environments.'],
+    points: ['I redesigned the core search queries and added PostgreSQL indexes.', 'I integrated Elasticsearch and GDAL for location-based search.', 'I standardized deployments across environments with Docker and Git-based CI/CD.'],
     stack: ['PostgreSQL', 'Elasticsearch', 'GDAL', 'Docker', 'CI/CD'],
     links: [{ label: 'doctors.sy', href: 'https://doctors.sy' }],
     website: 'https://doctors.sy/',
@@ -398,6 +398,44 @@ function flowSVG(stages, dir) {
 
 /* ----------------------------- PROJECTS --------------------------- */
 const list = $('#projectList');
+const featuredProjects = ['doctors', 'qpon'].map(id => PROJECTS.find(project => project.id === id));
+const projectOrder = [...featuredProjects, ...PROJECTS.filter(project => !featuredProjects.includes(project))];
+
+function projectEvidence(project) {
+  if (project.id === 'doctors') {
+    return `<div class="case-evidence">
+      <h3>Search performance</h3>
+      <p>The reported 45× improvement applies to the core search API. Before-and-after timings and benchmark conditions are unavailable here.</p>
+    </div>`;
+  }
+  if (project.id !== 'qpon') return '';
+
+  return `<div class="case-evidence">
+    <h3>From claim to redemption</h3>
+    <p>As a full-stack developer, I worked on the coupon claim and redemption flows. The claim is designed to return the same result on retry. For redemption, staff validate the coupon before confirming its use.</p>
+    <p class="fine">Illustrative screens with sample data.</p>
+    <div class="workflow-grid">
+      <figure class="workflow-screen">
+        <figcaption>1. Customer claims an offer</figcaption>
+        <div class="workflow-content">
+          <div class="workflow-meta">Qpon · Customer</div>
+          <strong>15% off at Cedar Studio</strong>
+          <span class="workflow-status">Coupon claimed</span>
+          <span class="workflow-code" dir="ltr">DEMO-1428</span>
+        </div>
+      </figure>
+      <figure class="workflow-screen">
+        <figcaption>2. Staff validate and redeem</figcaption>
+        <div class="workflow-content">
+          <div class="workflow-meta">Qpon · Branch staff</div>
+          <strong>Valid coupon</strong>
+          <span class="workflow-code" dir="ltr">DEMO-1428</span>
+          <span class="workflow-status">Ready to confirm redemption</span>
+        </div>
+      </figure>
+    </div>
+  </div>`;
+}
 
 function websitePreview(title, url) {
   const safeUrl = esc(url);
@@ -426,12 +464,13 @@ function overviewHTML(p) {
       </dl>
       <div class="tags">${p.stack.map((s, i) => `<span class="tag" style="--i:${i}">${esc(s)}</span>`).join('')}</div>
       <div class="ov__links">${links}</div>
+      ${featuredProjects.includes(p) ? `<a class="case-link" href="#p-${p.id}">Link to this case study</a>` : ''}
     </div>
-  </div>`;
+  </div>${projectEvidence(p)}`;
 }
 
 function renderProjects() {
-  list.innerHTML = PROJECTS.map((p, i) => `
+  list.innerHTML = projectOrder.map((p, i) => `
     <article class="proj reveal" id="p-${p.id}" data-id="${p.id}">
       <button class="proj__head" type="button" id="ph-${p.id}" aria-expanded="false" aria-controls="pb-${p.id}">
         <span class="proj__n">${String(i + 1).padStart(2, '0')}</span>
@@ -499,8 +538,11 @@ list.addEventListener('keydown', e => {
 });
 
 function openProject(id) {
-  toggleProject(id, true);
   const art = $('#p-' + id);
+  if (!art) return;
+  toggleProject(id, true);
+  selectTab(art, 'ov');
+  if (location.hash !== '#' + art.id) history.pushState(null, '', '#' + art.id);
   setTimeout(() => art.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }), 60);
   $('.proj__head', art).focus({ preventScroll: true });
 }
@@ -508,7 +550,15 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-open]');
   if (t) openProject(t.dataset.open);
 });
-toggleProject(PROJECTS[0].id, true); // first case study open by default
+function openProjectFromHash() {
+  if (!location.hash.startsWith('#p-')) return;
+  const fragment = location.hash.slice(3);
+  const project = PROJECTS.find(item => item.id === (fragment === 'marketing' ? 'qpon' : fragment));
+  if (project) openProject(project.id);
+}
+addEventListener('hashchange', openProjectFromHash);
+toggleProject('doctors', true);
+openProjectFromHash();
 
 /* ---------------------------- EXPERIENCE -------------------------- */
 $('#timeline').innerHTML = JOBS.map(j => `
