@@ -29,20 +29,11 @@ const PROJECTS = [
   {
     id: 'qpon', title: 'Qpon',
     roleShort: 'Full-stack developer', period: '2026 – now', status: 'current',
-    metric: 'Coupons · QR redemption', client: 'Qpon',
-    summary: 'A bilingual platform where customers claim coupons, merchants manage campaigns, and branch staff redeem offers.',
-    points: ['Role-based workspaces with Arabic RTL and English layouts.', 'Idempotent coupon claims and a two-step QR redemption flow.'],
+    metric: 'Web platform', client: 'Qpon',
+    summary: 'Bilingual web platform.',
     stack: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL'],
-    links: [
-      { label: 'qpon.sy', href: 'https://qpon.sy/' },
-      { label: 'Frontend code on GitHub', href: 'https://github.com/mhd-alto/frontend-qp' }
-    ],
-    website: 'https://qpon.sy/',
-    arch: { stages: [
-      [{ k: 'Web', t: 'Next.js', s: 'Arabic and English' }],
-      [{ k: 'API', t: 'NestJS', s: 'Claims and redemption', core: 1 }],
-      [{ k: 'Database', t: 'PostgreSQL', s: 'TypeORM' }]
-    ] }
+    links: [{ label: 'qpon.sy', href: 'https://qpon.sy/' }],
+    website: 'https://qpon.sy/'
   },
   {
     id: 'doctors', title: 'doctors.sy — Healthcare Search',
@@ -396,39 +387,11 @@ const featuredProjects = ['doctors', 'qpon'].map(id => PROJECTS.find(project => 
 const projectOrder = [...featuredProjects, ...PROJECTS.filter(project => !featuredProjects.includes(project))];
 
 function projectEvidence(project) {
-  if (project.id === 'doctors') {
-    return `<div class="case-evidence">
+  if (project.id !== 'doctors') return '';
+  return `<div class="case-evidence">
       <h3>Search performance</h3>
       <p>The reported 45× improvement applies to the core search API. Before-and-after timings and benchmark conditions are unavailable here.</p>
     </div>`;
-  }
-  if (project.id !== 'qpon') return '';
-
-  return `<div class="case-evidence">
-    <h3>From claim to redemption</h3>
-    <p>As a full-stack developer, I worked on the coupon claim and redemption flows. The claim is designed to return the same result on retry. For redemption, staff validate the coupon before confirming its use.</p>
-    <p class="fine">Illustrative screens with sample data.</p>
-    <div class="workflow-grid">
-      <figure class="workflow-screen">
-        <figcaption>1. Customer claims an offer</figcaption>
-        <div class="workflow-content">
-          <div class="workflow-meta">Qpon · Customer</div>
-          <strong>15% off at Cedar Studio</strong>
-          <span class="workflow-status">Coupon claimed</span>
-          <span class="workflow-code" dir="ltr">DEMO-1428</span>
-        </div>
-      </figure>
-      <figure class="workflow-screen">
-        <figcaption>2. Staff validate and redeem</figcaption>
-        <div class="workflow-content">
-          <div class="workflow-meta">Qpon · Branch staff</div>
-          <strong>Valid coupon</strong>
-          <span class="workflow-code" dir="ltr">DEMO-1428</span>
-          <span class="workflow-status">Ready to confirm redemption</span>
-        </div>
-      </figure>
-    </div>
-  </div>`;
 }
 
 function websitePreview(title, url) {
@@ -448,7 +411,7 @@ function overviewHTML(p) {
   return `<div class="ov">
     <div>
       <p class="ov__sum">${esc(p.summary)}</p>
-      <ul class="dash">${p.points.map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('')}</ul>
+      ${p.points?.length ? `<ul class="dash">${p.points.map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('')}</ul>` : ''}
     </div>
     <div>
       <dl class="facts">
@@ -456,7 +419,7 @@ function overviewHTML(p) {
         <div><dt>Role</dt><dd>${esc(p.roleShort)}</dd></div>
         <div><dt>Period</dt><dd>${esc(p.period)}</dd></div>
       </dl>
-      <div class="tags">${p.stack.map((s, i) => `<span class="tag" style="--i:${i}">${esc(s)}</span>`).join('')}</div>
+      ${p.stack?.length ? `<div class="tags">${p.stack.map((s, i) => `<span class="tag" style="--i:${i}">${esc(s)}</span>`).join('')}</div>` : ''}
       <div class="ov__links">${links}</div>
       ${featuredProjects.includes(p) ? `<a class="case-link" href="#p-${p.id}">Link to this case study</a>` : ''}
     </div>
@@ -474,7 +437,7 @@ function renderProjects() {
       </button>
       <div class="proj__body" id="pb-${p.id}" role="region" aria-labelledby="ph-${p.id}" inert>
         <div class="proj__inner">
-          <div class="tabs" role="tablist" aria-label="${esc(p.title)} views">
+          ${p.arch ? `<div class="tabs" role="tablist" aria-label="${esc(p.title)} views">
             <button class="tab" role="tab" type="button" id="tab-ov-${p.id}" aria-selected="true" aria-controls="pn-ov-${p.id}" data-tab="ov">Overview</button>
             <button class="tab" role="tab" type="button" id="tab-ar-${p.id}" aria-selected="false" aria-controls="pn-ar-${p.id}" tabindex="-1" data-tab="ar">Architecture</button>
           </div>
@@ -482,7 +445,7 @@ function renderProjects() {
           <div class="panel" role="tabpanel" id="pn-ar-${p.id}" aria-labelledby="tab-ar-${p.id}" hidden>
             <div class="arch" data-tilt>${flowSVG(p.arch.stages, 'h')}${flowSVG(p.arch.stages, 'v')}</div>
             ${p.arch.caption ? `<p class="arch__cap">${esc(p.arch.caption)}</p>` : ''}
-          </div>
+          </div>` : overviewHTML(p)}
         </div>
       </div>
     </article>`).join('');

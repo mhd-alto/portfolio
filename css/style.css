@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   color-scheme: dark;
   --bg: #0b0c0e;
   --surface: #121419;
@@ -303,26 +303,6 @@ kbd { font: .7rem var(--mono); color: var(--mute); }
 .case-evidence { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
 .case-evidence h3 { margin-bottom: 5px; font-size: 1.12rem; }
 .case-evidence > p { max-width: 65ch; color: var(--mute); }
-.workflow-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
-.workflow-screen { margin: 0; min-width: 0; }
-.workflow-screen figcaption { margin-bottom: 5px; font-weight: 600; }
-.workflow-content {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  min-height: 165px;
-  gap: 8px;
-  padding: 14px;
-  background: #111d19;
-  border: 1px solid #375448;
-  border-radius: 9px;
-}
-.workflow-meta, .workflow-code { color: #b6dace; font: .78rem var(--mono); }
-.workflow-status { color: #c6f3dd; background: #284337; border-radius: 4px; padding: 3px 7px; font-size: .82rem; }
-@media (max-width: 550px) {
-  .workflow-grid { grid-template-columns: 1fr; }
-}
-
 /* Extruded hero assembly */
 .scene {
   --plate-gap: 55px;
