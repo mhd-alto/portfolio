@@ -384,8 +384,10 @@ function flowSVG(stages, dir) {
 
 /* ----------------------------- PROJECTS --------------------------- */
 const list = $('#projectList');
-const featuredProjects = ['doctors', 'qpon'].map(id => PROJECTS.find(project => project.id === id));
-const projectOrder = [...featuredProjects, ...PROJECTS.filter(project => !featuredProjects.includes(project))];
+const projectOrder = PROJECTS.map(project => {
+  const [start, end = start] = project.period.split(' – ');
+  return { project, start: Number(start), end: end === 'now' ? Infinity : Number(end) };
+}).sort((a, b) => b.end - a.end || b.start - a.start).map(({ project }) => project);
 
 function projectEvidence(project) {
   if (project.id !== 'doctors') return '';
@@ -514,7 +516,7 @@ function openProjectFromHash() {
   if (project) openProject(project.id);
 }
 addEventListener('hashchange', openProjectFromHash);
-toggleProject('doctors', true);
+toggleProject(projectOrder[0].id, true);
 openProjectFromHash();
 
 /* ---------------------------- EXPERIENCE -------------------------- */
