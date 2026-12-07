@@ -35,6 +35,7 @@
     'View / PDF': 'عرض / PDF',
     'View résumé': 'عرض السيرة الذاتية',
     'Download PDF': 'تنزيل PDF',
+    'Download CV': 'تنزيل السيرة الذاتية',
     'System status': 'حالة العمل',
     'SYS / STATUS': 'الحالة',
     'ONLINE': 'متاح',
