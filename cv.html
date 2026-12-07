@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mohammad Altonji — Résumé</title>
+  <style>
+    :root { --ink: #111827; --mute: #4b5563; --line: #111827; --accent: #0b6e66; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e5e7eb; font: 10.4pt/1.45 "Inter", Arial, Helvetica, sans-serif; color: var(--ink); }
+    .bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; justify-content: center; padding: 12px; background: #111827; }
+    .bar a, .bar button { font: 600 14px/1 Arial, sans-serif; padding: 10px 18px; border-radius: 999px; border: 1px solid #4b5563; background: transparent; color: #fff; cursor: pointer; text-decoration: none; }
+    .bar button { background: #5eead4; color: #04201c; border-color: #5eead4; }
+    .page { width: 210mm; min-height: 297mm; margin: 24px auto; padding: 15mm 16mm; background: #fff; box-shadow: 0 10px 40px rgba(0, 0, 0, .18); }
+    header { text-align: center; margin-bottom: 4mm; }
+    h1 { margin: 0 0 4px; font-size: 24pt; letter-spacing: .02em; text-transform: uppercase; }
+    .contact { color: var(--mute); font-size: 9.4pt; }
+    .contact a { color: inherit; text-decoration: none; }
+    .contact span + span::before { content: "|"; margin: 0 7px; opacity: .5; }
+    h2 { margin: 5mm 0 2.4mm; padding-bottom: 1.5mm; border-bottom: 1.5px solid var(--line); font-size: 10.6pt; letter-spacing: .06em; text-transform: uppercase; }
+    p { margin: 0; }
+    .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .row b { font-size: 10.8pt; }
+    .date { font-weight: 700; white-space: nowrap; font-size: 9.8pt; }
+    .sub { font-style: italic; color: var(--mute); margin-bottom: 1mm; }
+    .sub a { color: inherit; }
+    ul { margin: 0 0 3.2mm; padding-left: 4.6mm; }
+    li { margin-bottom: .9mm; }
+    .job { break-inside: avoid; }
+    .skills p { margin-bottom: 1.4mm; }
+    .stack { font-weight: 400; color: var(--mute); font-size: 9.4pt; }
+    .now { display: inline-block; margin-left: 6px; padding: 0 6px; font-size: 7.6pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; vertical-align: 1px; }
+    @page { size: A4; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .bar { display: none; }
+      .page { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 13mm 15mm; }
+    }
+    @media (max-width: 800px) { .page { width: auto; margin: 0; padding: 20px; box-shadow: none; } .row { flex-direction: column; gap: 0; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="index.html">← Portfolio</a>
+    <button onclick="window.print()">Download PDF / Print</button>
+  </div>
+
+  <main class="page">
+    <header>
+      <h1>Mohammad Altonji</h1>
+      <p class="contact">
+        <span>Damascus, Syria (open to remote)</span><span><a href="tel:+963981860308">+963 981 860 308</a></span><span><a href="mailto:mouhammadaltonji@gmail.com">mouhammadaltonji@gmail.com</a></span><br>
+        <span><a href="https://linkedin.com/in/mohammad-altonji-4b5511247">linkedin.com/in/mohammad-altonji-4b5511247</a></span><span><a href="https://github.com/mhd-alto">github.com/mhd-alto</a></span><span><a href="https://mhd-alto.github.io/portfolio/">mhd-alto.github.io/portfolio</a></span>
+      </p>
+    </header>
+
+    <h2>Professional Summary</h2>
+    <p>Full-Stack and Back-End Developer with 4+ years of experience building web and mobile products with NestJS, Next.js, React, React Native, Python/Django (3 years) and PostgreSQL. Currently working with HOPEX. Improved a core search API performance by 45× through database indexing and query redesign. Experienced in REST API design, Elasticsearch geospatial search, Docker/CI/CD and end-to-end delivery.</p>
+
+    <h2>Technical Skills</h2>
+    <div class="skills">
+      <p><b>Languages &amp; Frameworks:</b> TypeScript, JavaScript, Python, NestJS, Node.js, Next.js, React, React Native, Django (3 yrs), DRF, HTML, CSS</p>
+      <p><b>Back-End &amp; APIs:</b> RESTful API design, authentication, scalable service architecture</p>
+      <p><b>Databases &amp; Search:</b> PostgreSQL, Elasticsearch, Redis, GDAL (spatial indexing), database indexing, query optimization</p>
+      <p><b>DevOps &amp; Infrastructure:</b> Docker, Git CI/CD pipelines, Linux server administration, Nginx, WireGuard VPN</p>
+      <p><b>Methodologies &amp; Tools:</b> Agile Scrum, Jira, Taiga (self-hosted)</p>
+    </div>
+
+    <h2>Work Experience</h2>
+
+    <div class="job">
+      <div class="row"><b>Web Developer <span class="now">Current</span></b><span class="date">01/2026 – Present</span></div>
+      <p class="sub"><a href="https://hopexcompany.com/">HOPEX</a> | Damascus, Syria</p>
+      <ul>
+        <li>Work with the HOPEX team on web and mobile applications using NestJS, Next.js, React and React Native.</li>
+        <li>Engineered an Educational Institute Management System for Roya Institute (Rif Dimashq) covering student records, course scheduling and daily operations.</li>
+        <li>Built scalable RESTful APIs and cross-platform web and mobile interfaces on a shared TypeScript stack.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><b>Back-End Developer</b><span class="date">01/2024 – 12/2025</span></div>
+      <p class="sub">DataMed | Damascus, Syria | <a href="https://doctors.sy">doctors.sy</a></p>
+      <ul>
+        <li>Accelerated core API search performance by 45× through PostgreSQL indexing and query-logic redesign.</li>
+        <li>Integrated Elasticsearch and GDAL to deliver location-based search APIs with spatial indexing.</li>
+        <li>Standardized deployments across environments by containerizing applications with Docker and building Git CI/CD pipelines.</li>
+        <li>Deployed and maintained self-hosted Jira and Taiga instances supporting an Agile Scrum team.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><b>Web Development Trainer</b><span class="date">09/2023 – 12/2023</span></div>
+      <p class="sub">Freelance | Remote</p>
+      <ul><li>Mentored students through full-stack Python and Django capstone projects.</li></ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><b>Full-Stack Developer</b><span class="date">08/2022 – 08/2023</span></div>
+      <p class="sub">Simdco | Damascus, Syria | <a href="https://almarsa.com">almarsa.com</a></p>
+      <ul>
+        <li>Delivered a production-ready tourism web application from stakeholder requirements.</li>
+        <li>Built automated CI/CD pipelines on custom Linux servers using Git version control.</li>
+        <li>Developed responsive, mobile-first interfaces with HTML, CSS and JavaScript.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><b>Volunteer Web Developer</b><span class="date">2022 – 2025</span></div>
+      <p class="sub">Syrian Astronomy Association | Damascus, Syria</p>
+      <ul><li>Maintained a custom Python and Django web platform for public science outreach.</li></ul>
+    </div>
+
+    <h2>Key Projects</h2>
+    <div class="job">
+      <div class="row"><b>Roya Institute Educational Management System</b><span class="stack">NestJS · Next.js · React · PostgreSQL</span></div>
+      <ul><li>Centralized student registration, course scheduling and administrative operations for an educational institute.</li></ul>
+    </div>
+    <div class="job">
+      <div class="row"><b><a href="https://qpon.sy/">Qpon</a></b><span class="stack">Next.js · NestJS · PostgreSQL</span></div>
+      <ul><li>Bilingual coupon platform with role-based workspaces, idempotent claims, and QR redemption.</li></ul>
+    </div>
+    <div class="job">
+      <div class="row"><b>doctors.sy — Healthcare Search API</b><span class="stack">PostgreSQL · Elasticsearch · GDAL · Docker</span></div>
+      <ul><li>45× faster core search plus geospatial location search for a healthcare directory.</li></ul>
+    </div>
+
+    <h2>Education</h2>
+    <div class="job">
+      <div class="row"><b>Bachelor of Management Information Systems (MIS)</b><span class="date">2024 – Present</span></div>
+      <p class="sub">Damascus University | Damascus, Syria</p>
+    </div>
+    <div class="job">
+      <div class="row"><b>Diploma in Programming Engineering</b><span class="date">2019 – 2022</span></div>
+      <p class="sub">Technical Computer College | Damascus, Syria</p>
+    </div>
+  </main>
+</body>
+</html>

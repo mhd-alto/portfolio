@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" role="img" aria-label="Mohammad Altonji — Full-Stack Developer">
+  <g>
+    <path d="M32 4 56 18 32 32 8 18Z" fill="#E9EAEE"/>
+    <path d="M8 18 32 32V60L8 46Z" fill="#2B2F37"/>
+    <path d="M56 18V46L32 60V32Z" fill="#191C22"/>
+    <path d="M8 18 32 4l24 14v28L32 60 8 46Z" fill="none" stroke="#0B0C0E" stroke-opacity=".25" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M19 45V29l13 9 13-9v16" fill="none" stroke="#FF5A36" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="76" y="31" font-family="Inter,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="600" letter-spacing="-.6" fill="#0B0C0E">Mohammad Altonji</text>
+  <text x="77" y="50" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" letter-spacing="2" fill="#6B6F78">SOFTWARE DEVELOPER</text>
+</svg>
