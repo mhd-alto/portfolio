@@ -14,7 +14,7 @@ const CAREER_START = new Date('2022-08-01'); // first full-time role (Simdco)
 const PROJECTS = [
   {
     id: 'roya', title: 'Roya Institute System',
-    roleShort: 'Co-founder · Full-stack', period: '2026 – now', status: 'current',
+    roleShort: 'Co-founder · Full-stack', period: '2026', status: 'delivered',
     metric: 'Records · schedules · ops', client: 'Roya Institute, Rif Dimashq',
     summary: 'One platform for student records, course scheduling and administration.',
     points: ['Student registration and records in one place.', 'Course scheduling and timetables.', 'NestJS API on PostgreSQL, Next.js front end.'],
@@ -28,12 +28,15 @@ const PROJECTS = [
   },
   {
     id: 'marketing', title: 'Qpon',
-    roleShort: 'Full-stack developer', period: '2026 – now', status: 'live',
+    roleShort: 'Full-stack developer', period: '2026 – now', status: 'current',
     metric: 'Coupons · QR redemption', client: 'Qpon',
     summary: 'A bilingual platform where customers claim coupons, merchants manage campaigns, and branch staff redeem offers.',
     points: ['Role-based workspaces with Arabic RTL and English layouts.', 'Idempotent coupon claims and a two-step QR redemption flow.'],
     stack: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL'],
-    links: [{ label: 'qpon.sy', href: 'https://qpon.sy/' }],
+    links: [
+      { label: 'qpon.sy', href: 'https://qpon.sy/' },
+      { label: 'Frontend code on GitHub', href: 'https://github.com/mhd-alto/frontend-qp' }
+    ],
     website: 'https://qpon.sy/',
     arch: { stages: [
       [{ k: 'Web', t: 'Next.js', s: 'Arabic and English' }],
